@@ -1,0 +1,898 @@
+{
+	"info": {
+		"_postman_id": "teamup-api-collection",
+		"name": "TeamUp API - MVP Complete",
+		"description": "Collection complète de l'API TeamUp pour les événements locaux dans les villes pilotes (Paris, Dakar, Nice, Grasse)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "event_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "🔐 Authentification",
+			"item": [
+				{
+					"name": "Inscription",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('jwt_token', response.data.token);",
+									"    pm.collectionVariables.set('user_id', response.data.user.id);",
+									"    pm.test('Token JWT sauvegardé', function () {",
+									"        pm.expect(response.data.token).to.be.a('string');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@teamup.com\",\n  \"password\": \"motdepasse123\",\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"city\": \"Dakar\",\n  \"birthYear\": 1990,\n  \"interests\": [\"sport\", \"musique\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Connexion",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('jwt_token', response.data.token);",
+									"    pm.collectionVariables.set('user_id', response.data.user.id);",
+									"    pm.test('Connexion réussie', function () {",
+									"        pm.expect(response.data.token).to.be.a('string');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@teamup.com\",\n  \"password\": \"motdepasse123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Profil utilisateur",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/profile",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Modifier profil",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bio\": \"Passionné de sport et de rencontres à Dakar\",\n  \"interests\": [\"sport\", \"musique\", \"voyage\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/profile",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Mot de passe oublié",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@teamup.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/forgot-password",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "forgot-password"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🌍 Géolocalisation",
+			"item": [
+				{
+					"name": "Détecter ville via IP",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/geolocation/detect",
+							"host": ["{{base_url}}"],
+							"path": ["geolocation", "detect"]
+						}
+					}
+				},
+				{
+					"name": "Villes supportées",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/geolocation/cities",
+							"host": ["{{base_url}}"],
+							"path": ["geolocation", "cities"]
+						}
+					}
+				},
+				{
+					"name": "Définir ville manuellement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cityName\": \"Paris\",\n  \"latitude\": 48.8566,\n  \"longitude\": 2.3522,\n  \"enablePreciseLocation\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/geolocation/set-city",
+							"host": ["{{base_url}}"],
+							"path": ["geolocation", "set-city"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🎉 Événements",
+			"item": [
+				{
+					"name": "Créer événement",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('event_id', response.data.id);",
+									"    pm.test('Événement créé', function () {",
+									"        pm.expect(response.data.id).to.be.a('string');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Match de football à Dakar\",\n  \"description\": \"Match amical au stade Léopold Sédar Senghor. Venez nombreux !\",\n  \"startDate\": \"2024-02-15T16:00:00Z\",\n  \"endDate\": \"2024-02-15T18:00:00Z\",\n  \"address\": \"Stade Léopold Sédar Senghor, Dakar\",\n  \"city\": \"Dakar\",\n  \"latitude\": 14.6928,\n  \"longitude\": -17.4467,\n  \"maxCapacity\": 22,\n  \"minAge\": 16,\n  \"maxAge\": 35,\n  \"tags\": [\"sport\", \"football\"],\n  \"isPublic\": true,\n  \"requiresApproval\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/events",
+							"host": ["{{base_url}}"],
+							"path": ["events"]
+						}
+					}
+				},
+				{
+					"name": "Lister événements",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events?page=1&limit=10&city=Dakar",
+							"host": ["{{base_url}}"],
+							"path": ["events"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "city",
+									"value": "Dakar"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Événements à proximité",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/nearby?latitude=14.6928&longitude=-17.4467&radius=10",
+							"host": ["{{base_url}}"],
+							"path": ["events", "nearby"],
+							"query": [
+								{
+									"key": "latitude",
+									"value": "14.6928"
+								},
+								{
+									"key": "longitude",
+									"value": "-17.4467"
+								},
+								{
+									"key": "radius",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Rechercher événements",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/search?q=football&city=Dakar",
+							"host": ["{{base_url}}"],
+							"path": ["events", "search"],
+							"query": [
+								{
+									"key": "q",
+									"value": "football"
+								},
+								{
+									"key": "city",
+									"value": "Dakar"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Détails événement",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Modifier événement",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Match amical au stade - MISE À JOUR : Apportez vos chaussures de foot !\",\n  \"maxCapacity\": 24\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer événement",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "👥 Participants",
+			"item": [
+				{
+					"name": "Rejoindre événement",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/join",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "join"]
+						}
+					}
+				},
+				{
+					"name": "Quitter événement",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/leave",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "leave"]
+						}
+					}
+				},
+				{
+					"name": "Liste participants",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/participants",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "participants"]
+						}
+					}
+				},
+				{
+					"name": "Approuver participant",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/participants/{{user_id}}/approve",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "participants", "{{user_id}}", "approve"]
+						}
+					}
+				},
+				{
+					"name": "Rejeter participant",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/participants/{{user_id}}/reject",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "participants", "{{user_id}}", "reject"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "💬 Commentaires",
+			"item": [
+				{
+					"name": "Lister commentaires",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/comments?page=1&limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "comments"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Ajouter commentaire",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Super événement ! J'ai hâte d'y participer 🏈\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/comments",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "comments"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer commentaire",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/comment_id_here",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "comment_id_here"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🚨 Signalements",
+			"item": [
+				{
+					"name": "Signaler événement",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"spam\",\n  \"description\": \"Cet événement semble être du spam\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/events/{{event_id}}/report",
+							"host": ["{{base_url}}"],
+							"path": ["events", "{{event_id}}", "report"]
+						}
+					}
+				},
+				{
+					"name": "Liste signalements (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/reports?page=1&limit=10&status=pending",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "reports"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "status",
+									"value": "pending"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Résoudre signalement (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"resolved\",\n  \"adminNotes\": \"Signalement justifié, événement masqué\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/reports/report_id_here/resolve",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "reports", "report_id_here", "resolve"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔧 Administration",
+			"item": [
+				{
+					"name": "Statistiques plateforme",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/stats",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "stats"]
+						}
+					}
+				},
+				{
+					"name": "Modérer événement",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"action\": \"hide\",\n  \"reason\": \"Contenu inapproprié\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/events/{{event_id}}/moderate",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "events", "{{event_id}}", "moderate"]
+						}
+					}
+				},
+				{
+					"name": "Bannir utilisateur",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Comportement inapproprié répété\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{user_id}}/ban",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{user_id}}", "ban"]
+						}
+					}
+				},
+				{
+					"name": "Débannir utilisateur",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{user_id}}/unban",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "users", "{{user_id}}", "unban"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer commentaire (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{jwt_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Contenu inapproprié\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/comments/comment_id_here",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "comments", "comment_id_here"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "👤 Utilisateurs",
+			"item": [
+				{
+					"name": "Profil utilisateur public",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
