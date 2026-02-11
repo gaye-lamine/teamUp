@@ -18,7 +18,7 @@ async function bootstrap() {
 
   // Servir les fichiers statiques
   // @ts-ignore
-  app.useStaticAssets(require('path').join(__dirname, '..', '..', 'public'));
+  app.useStaticAssets(require('path').join(__dirname, '..', 'public'));
 
   // Validation globale
   app.useGlobalPipes(
