@@ -6,7 +6,7 @@ L'API TeamUp est une API REST qui permet de gérer une plateforme d'événements
 
 ## URL de base
 
-- **Développement :** `http://localhost:3000`
+- **Développement :** `http://localhost:3001`
 - **Production :** `https://api.teamup.com`
 - **Documentation Swagger :** `/api/docs`
 
@@ -22,7 +22,7 @@ Authorization: Bearer <votre-token-jwt>
 
 ```bash
 # Inscription
-curl -X POST http://localhost:3000/auth/register \
+curl -X POST http://localhost:3001/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -32,7 +32,7 @@ curl -X POST http://localhost:3000/auth/register \
   }'
 
 # Connexion
-curl -X POST http://localhost:3000/auth/login \
+curl -X POST http://localhost:3001/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -101,7 +101,7 @@ Les endpoints de liste supportent la pagination via les paramètres de requête 
 - `limit` : Nombre d'éléments par page (défaut: 20, max: 100)
 
 ```bash
-curl "http://localhost:3000/events?page=2&limit=10"
+curl "http://localhost:3001/events?page=2&limit=10"
 ```
 
 ## Rate Limiting
@@ -185,7 +185,7 @@ curl "http://localhost:3000/events?page=2&limit=10"
 ### Créer un événement
 
 ```bash
-curl -X POST http://localhost:3000/events \
+curl -X POST http://localhost:3001/events \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -210,19 +210,19 @@ curl -X POST http://localhost:3000/events \
 
 ```bash
 # Par proximité (Paris)
-curl "http://localhost:3000/events/nearby?latitude=48.8566&longitude=2.3522&radius=10"
+curl "http://localhost:3001/events/nearby?latitude=48.8566&longitude=2.3522&radius=10"
 
 # Par ville et tags
-curl "http://localhost:3000/events?city=Paris&tags=sport,musique&page=1&limit=10"
+curl "http://localhost:3001/events?city=Paris&tags=sport,musique&page=1&limit=10"
 
 # Recherche textuelle
-curl "http://localhost:3000/events/search?q=football&city=Paris"
+curl "http://localhost:3001/events/search?q=football&city=Paris"
 ```
 
 ### Rejoindre un événement
 
 ```bash
-curl -X POST http://localhost:3000/events/uuid-123/join \
+curl -X POST http://localhost:3001/events/uuid-123/join \
   -H "Authorization: Bearer <token>"
 ```
 

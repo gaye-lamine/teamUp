@@ -10,6 +10,7 @@ import {
   UseGuards,
   Request,
   ParseIntPipe,
+  ParseFloatPipe,
   DefaultValuePipe,
 } from '@nestjs/common';
 import {
@@ -50,8 +51,8 @@ export class EventsController {
   @ApiResponse({ status: 200, description: 'Événements à proximité' })
   @ApiResponse({ status: 400, description: 'Coordonnées invalides' })
   async findNearby(
-    @Query('latitude', ParseIntPipe) latitude: number,
-    @Query('longitude', ParseIntPipe) longitude: number,
+    @Query('latitude', ParseFloatPipe) latitude: number,
+    @Query('longitude', ParseFloatPipe) longitude: number,
     @Query('radius', new DefaultValuePipe(10), ParseIntPipe) radius: number,
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit: number,

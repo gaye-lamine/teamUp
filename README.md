@@ -37,8 +37,8 @@ npm run start:dev
 ```
 
 ### Accès
-- **API**: http://localhost:3000/api/v1
-- **Documentation Swagger**: http://localhost:3000/api/v1/docs
+- **API**: http://localhost:3001
+- **Documentation Swagger**: http://localhost:3001/api/docs
 - **Base de données**: localhost:5432 (teamup_db)
 - **Redis**: localhost:6379
 

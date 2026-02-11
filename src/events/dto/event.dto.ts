@@ -87,6 +87,11 @@ export class CreateEventDto {
   @IsOptional()
   @IsBoolean()
   requiresApproval?: boolean;
+
+  @ApiPropertyOptional({ example: false })
+  @IsOptional()
+  @IsBoolean()
+  isOfficial?: boolean;
 }
 
 export class UpdateEventDto {

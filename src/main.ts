@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
@@ -6,13 +7,18 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // CORS
+  // CORS
   app.enableCors({
-    origin: ['http://localhost:3000', 'http://localhost:3001'],
+    origin: true, // Allow all origins for development
     credentials: true,
   });
+
+  // Servir les fichiers statiques
+  // @ts-ignore
+  app.useStaticAssets(require('path').join(__dirname, '..', '..', 'public'));
 
   // Validation globale
   app.useGlobalPipes(
@@ -71,7 +77,8 @@ Les endpoints de liste supportent la pagination :
     .setVersion('1.0.0')
     .setContact('TeamUp Support', 'https://teamup.com', 'support@teamup.com')
     .setLicense('MIT', 'https://opensource.org/licenses/MIT')
-    .addServer('http://localhost:3000', 'Développement local')
+    .addServer('http://localhost:3001', 'Développement local (Docker)')
+    .addServer('http://localhost:3001', 'Développement local')
     .addServer('https://api.teamup.com', 'Production')
     .addBearerAuth(
       {
@@ -92,7 +99,7 @@ Les endpoints de liste supportent la pagination :
     .addTag('Signalements', 'Signalement de contenu inapproprié')
     .addTag('Administration', 'Outils de modération et statistiques')
     .build();
-  
+
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document, {
     customSiteTitle: 'TeamUp API Documentation',
@@ -112,9 +119,9 @@ Les endpoints de liste supportent la pagination :
 
   const port = process.env.PORT || 3000;
   await app.listen(port);
-  
-  console.log(`🚀 TeamUp API démarrée sur http://localhost:${port}`);
-  console.log(`📚 Documentation Swagger : http://localhost:${port}/api/docs`);
+
+  console.log(`🚀 TeamUp API démarrée sur http://localhost:3001`);
+  console.log(`📚 Documentation Swagger : http://localhost:3001/api/docs`);
 }
 
 bootstrap();

@@ -1,0 +1,63 @@
+#!/usr/bin/expect -f
+
+set timeout -1
+set password "775423488@Ag"
+set vps_user "root"
+set vps_ip "72.60.213.116"
+set dest_dir "/root/teamup-backend"
+
+# Fonctions d'aide pour gérer le mot de passe
+proc handle_password {password} {
+    expect {
+        "password:" { send "$password\r"; exp_continue }
+        "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+        eof
+    }
+}
+
+# 1. Création du dossier
+spawn ssh -o StrictHostKeyChecking=no $vps_user@$vps_ip "mkdir -p $dest_dir"
+expect {
+    "password:" { send "$password\r" }
+    "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+}
+expect eof
+
+# 2. Copie des fichiers (rsync)
+# Note: rsync needs slightly different handling usually, but we try spawn
+spawn rsync -avz -e "ssh -o StrictHostKeyChecking=no" --exclude "node_modules" --exclude ".git" --exclude "dist" --exclude ".env" ./ $vps_user@$vps_ip:$dest_dir
+expect {
+    "password:" { send "$password\r" }
+    "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+}
+expect eof
+
+# 3. Copie du .env
+spawn scp -o StrictHostKeyChecking=no .env $vps_user@$vps_ip:$dest_dir/.env
+expect {
+    "password:" { send "$password\r" }
+    "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+}
+expect eof
+
+# 4. Exécution des commandes sur le VPS
+spawn ssh -o StrictHostKeyChecking=no $vps_user@$vps_ip
+expect {
+    "password:" { send "$password\r" }
+    "Are you sure you want to continue connecting" { send "yes\r"; exp_continue }
+}
+
+expect "#"
+send "cd $dest_dir\r"
+send "if ! command -v docker &> /dev/null; then curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh; fi\r"
+
+# Augmenter le timeout pour l'installation de docker
+set timeout 300
+expect "#"
+
+send "docker compose -f docker-compose.prod.yml down\r"
+expect "#"
+send "docker compose -f docker-compose.prod.yml up -d --build\r"
+expect "#"
+send "exit\r"
+expect eof

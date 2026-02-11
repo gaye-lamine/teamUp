@@ -15,7 +15,7 @@ RUN npm ci
 COPY . .
 
 # Exposer le port
-EXPOSE 3000
+EXPOSE 3001
 
 # Commande par défaut
 CMD ["npm", "run", "start:dev"]

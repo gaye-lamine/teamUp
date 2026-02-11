@@ -46,7 +46,7 @@ export class AdminService {
     private commentRepository: Repository<Comment>,
     @InjectRepository(Report)
     private reportRepository: Repository<Report>,
-  ) {}
+  ) { }
 
   async getStats(): Promise<AdminStats> {
     const now = new Date();
@@ -57,10 +57,10 @@ export class AdminService {
       this.userRepository.count(),
       this.userRepository.count({ where: { isActive: true } }),
       this.userRepository.count({ where: { isActive: false } }),
-      this.userRepository.count({ 
-        where: { 
-          createdAt: MoreThanOrEqual(startOfMonth) 
-        } 
+      this.userRepository.count({
+        where: {
+          createdAt: MoreThanOrEqual(startOfMonth)
+        }
       }),
     ]);
 
@@ -69,10 +69,10 @@ export class AdminService {
       this.eventRepository.count(),
       this.eventRepository.count({ where: { isActive: true } }),
       this.eventRepository.count({ where: { isActive: false } }),
-      this.eventRepository.count({ 
-        where: { 
-          createdAt: MoreThanOrEqual(startOfMonth) 
-        } 
+      this.eventRepository.count({
+        where: {
+          createdAt: MoreThanOrEqual(startOfMonth)
+        }
       }),
     ]);
 
@@ -86,10 +86,10 @@ export class AdminService {
     // Statistiques commentaires
     const [totalComments, commentsThisMonth] = await Promise.all([
       this.commentRepository.count(),
-      this.commentRepository.count({ 
-        where: { 
-          createdAt: MoreThanOrEqual(startOfMonth) 
-        } 
+      this.commentRepository.count({
+        where: {
+          createdAt: MoreThanOrEqual(startOfMonth)
+        }
       }),
     ]);
 
@@ -124,7 +124,7 @@ export class AdminService {
 
   async moderateEvent(eventId: string, action: 'hide' | 'show', adminId: string, reason?: string): Promise<{ message: string }> {
     const event = await this.eventRepository.findOne({ where: { id: eventId } });
-    
+
     if (!event) {
       throw new NotFoundException('Événement non trouvé');
     }
@@ -142,7 +142,7 @@ export class AdminService {
 
   async banUser(userId: string, adminId: string, reason?: string): Promise<{ message: string }> {
     const user = await this.userRepository.findOne({ where: { id: userId } });
-    
+
     if (!user) {
       throw new NotFoundException('Utilisateur non trouvé');
     }
@@ -167,7 +167,7 @@ export class AdminService {
 
   async unbanUser(userId: string, adminId: string): Promise<{ message: string }> {
     const user = await this.userRepository.findOne({ where: { id: userId } });
-    
+
     if (!user) {
       throw new NotFoundException('Utilisateur non trouvé');
     }
@@ -188,7 +188,7 @@ export class AdminService {
 
   async deleteComment(commentId: string, adminId: string, reason?: string): Promise<{ message: string }> {
     const comment = await this.commentRepository.findOne({ where: { id: commentId } });
-    
+
     if (!comment) {
       throw new NotFoundException('Commentaire non trouvé');
     }
@@ -205,14 +205,14 @@ export class AdminService {
 
   private async getCitiesActivity(): Promise<Array<{ city: string; eventCount: number; userCount: number }>> {
     const pilotCities = ['Paris', 'Dakar', 'Nice', 'Grasse'];
-    
+
     const citiesActivity = await Promise.all(
       pilotCities.map(async (city) => {
         const [eventCount, userCount] = await Promise.all([
           this.eventRepository.count({ where: { city } }),
           this.userRepository.count({ where: { city } }),
         ]);
-        
+
         return {
           city,
           eventCount,
@@ -229,11 +229,11 @@ export class AdminService {
     // Pour le MVP, on peut considérer que certains utilisateurs sont admins
     // En production, il faudrait un système de rôles plus sophistiqué
     const user = await this.userRepository.findOne({ where: { id: userId } });
-    
+
     // TODO: Implémenter un système de rôles
     // Pour le MVP, on peut utiliser une liste d'emails admin ou un champ dans la DB
     const adminEmails = process.env.ADMIN_EMAILS?.split(',') || [];
-    return user && adminEmails.includes(user.email);
+    return user && (adminEmails.includes(user.email) || user.role === 'admin');
   }
 
   async requireAdmin(userId: string): Promise<void> {

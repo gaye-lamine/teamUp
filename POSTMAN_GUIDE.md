@@ -15,7 +15,7 @@
 ## 🔧 Configuration
 
 ### Variables d'environnement
-- `base_url` : http://localhost:3000 (URL de l'API)
+- `base_url` : http://localhost:3001 (URL de l'API)
 - `jwt_token` : Token JWT (auto-rempli après connexion)
 - `user_id` : ID utilisateur (auto-rempli après inscription)
 - `event_id` : ID événement (auto-rempli après création)
@@ -161,7 +161,7 @@ if (pm.response.code === 201) {
 
 ## 📚 Documentation complète
 
-- **Swagger UI** : http://localhost:3000/api/docs
+- **Swagger UI** : http://localhost:3001/api/docs
 - **Collection Postman** : Tests interactifs
 - **Code source** : Voir les fichiers dans `/src`
 

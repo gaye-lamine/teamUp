@@ -16,7 +16,7 @@ export class EventsService {
     private participantRepository: Repository<Participant>,
     private emailService: EmailService,
     private authService: AuthService,
-  ) {}
+  ) { }
 
   async create(organizerId: string, createEventDto: CreateEventDto) {
     // Validation des dates
@@ -44,6 +44,7 @@ export class EventsService {
       organizerId,
       isPublic: createEventDto.isPublic ?? true,
       requiresApproval: createEventDto.requiresApproval ?? false,
+      isOfficial: createEventDto.isOfficial ?? false,
     });
 
     const savedEvent = await this.eventRepository.save(event);
@@ -68,7 +69,7 @@ export class EventsService {
 
   async findAll(page = 1, limit = 20, city?: string, tags?: string[]) {
     const skip = (page - 1) * limit;
-    
+
     let query = this.eventRepository.createQueryBuilder('event')
       .leftJoinAndSelect('event.organizer', 'organizer')
       .where('event.isActive = :isActive', { isActive: true })
@@ -99,7 +100,7 @@ export class EventsService {
 
   async findNearby(latitude: number, longitude: number, radiusKm = 10, page = 1, limit = 20) {
     const skip = (page - 1) * limit;
-    
+
     // Calcul simple de proximité (pour MVP, sans PostGIS)
     // Approximation : 1 degré ≈ 111 km
     const latRange = radiusKm / 111;
@@ -154,7 +155,7 @@ export class EventsService {
 
   async search(query: string, city?: string, page = 1, limit = 20) {
     const skip = (page - 1) * limit;
-    
+
     let queryBuilder = this.eventRepository.createQueryBuilder('event')
       .leftJoinAndSelect('event.organizer', 'organizer')
       .where('event.isActive = :isActive', { isActive: true })
@@ -194,11 +195,11 @@ export class EventsService {
     const R = 6371; // Rayon de la Terre en km
     const dLat = (lat2 - lat1) * Math.PI / 180;
     const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = 
-      Math.sin(dLat/2) * Math.sin(dLat/2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-      Math.sin(dLon/2) * Math.sin(dLon/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
   }
 
@@ -339,7 +340,7 @@ export class EventsService {
     }
 
     return {
-      message: event.requiresApproval 
+      message: event.requiresApproval
         ? 'Demande d\'inscription envoyée, en attente d\'approbation'
         : 'Inscription confirmée',
       status: participant.status,
@@ -357,7 +358,7 @@ export class EventsService {
 
     // Récupérer les infos de l'événement pour l'email
     const event = await this.eventRepository.findOne({ where: { id: eventId } });
-    
+
     await this.participantRepository.remove(participant);
 
     // Décrémenter le compteur si était approuvé
@@ -397,7 +398,7 @@ export class EventsService {
     const isOrganizer = event.organizerId === userId;
 
     const participants = await this.participantRepository.find({
-      where: { 
+      where: {
         eventId,
         status: isOrganizer ? undefined : ParticipantStatus.APPROVED,
       },

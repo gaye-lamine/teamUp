@@ -18,16 +18,44 @@
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
     "paths": {
-      "@/*": ["src/*"],
-      "@shared/*": ["src/shared/*"],
-      "@users/*": ["src/users/*"],
-      "@events/*": ["src/events/*"],
-      "@interactions/*": ["src/interactions/*"],
-      "@boost/*": ["src/boost/*"],
-      "@notifications/*": ["src/notifications/*"],
-      "@admin/*": ["src/admin/*"],
-      "@geolocation/*": ["src/geolocation/*"],
-      "@config/*": ["src/config/*"]
+      "@/*": [
+        "src/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
+      ],
+      "@users/*": [
+        "src/users/*"
+      ],
+      "@events/*": [
+        "src/events/*"
+      ],
+      "@interactions/*": [
+        "src/interactions/*"
+      ],
+      "@boost/*": [
+        "src/boost/*"
+      ],
+      "@notifications/*": [
+        "src/notifications/*"
+      ],
+      "@admin/*": [
+        "src/admin/*"
+      ],
+      "@geolocation/*": [
+        "src/geolocation/*"
+      ],
+      "@config/*": [
+        "src/config/*"
+      ]
     }
-  }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "teamup_frontend",
+    "test",
+    "docker",
+    "scripts"
+  ]
 }

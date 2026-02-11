@@ -20,12 +20,16 @@ import { TestModule } from './test/test.module';
       isGlobal: true,
     }),
 
-    // Base de données (SQLite en mémoire pour les tests)
+    // Base de données PostgreSQL
     TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: ':memory:',
+      type: 'postgres',
+      host: process.env.DB_HOST || 'localhost',
+      port: parseInt(process.env.DB_PORT) || 5432,
+      username: process.env.DB_USERNAME || 'teamup',
+      password: process.env.DB_PASSWORD || 'teamup_password',
+      database: process.env.DB_NAME || 'teamup_db',
       autoLoadEntities: true,
-      synchronize: true,
+      synchronize: true, // À mettre à false en production
       logging: false,
     }),
 

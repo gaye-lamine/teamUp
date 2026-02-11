@@ -4,8 +4,8 @@
 
 Ce guide liste tous les endpoints disponibles dans l'API TeamUp pour le développement frontend. L'API est organisée en 7 modules principaux avec 45+ endpoints.
 
-**Base URL :** `http://localhost:3000` (développement)  
-**Documentation Swagger :** `http://localhost:3000/api/docs`
+**Base URL :** `http://localhost:3001` (développement)  
+**Documentation Swagger :** `http://localhost:3001/api/docs`
 
 ## 🔐 Authentification
 
@@ -20,14 +20,14 @@ Authorization: Bearer <votre-token-jwt>
 
 ### ✅ Endpoints essentiels pour le frontend
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/auth/register` | POST | ❌ | Inscription utilisateur | 🔴 Critique |
-| `/auth/login` | POST | ❌ | Connexion utilisateur | 🔴 Critique |
-| `/auth/profile` | GET | ✅ | Récupérer profil utilisateur | 🔴 Critique |
-| `/auth/profile` | PUT | ✅ | Modifier profil utilisateur | 🟡 Important |
-| `/auth/forgot-password` | POST | ❌ | Demander réinitialisation MDP | 🟢 Optionnel |
-| `/auth/reset-password` | POST | ❌ | Réinitialiser MDP | 🟢 Optionnel |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/auth/register` | POST | ❌ | Inscription utilisateur | 🔴 Critique | ✅ FAIT |
+| `/auth/login` | POST | ❌ | Connexion utilisateur | 🔴 Critique | ✅ FAIT |
+| `/auth/profile` | GET | ✅ | Récupérer profil utilisateur | 🔴 Critique | ✅ FAIT |
+| `/auth/profile` | PUT | ✅ | Modifier profil utilisateur | 🟡 Important | ✅ FAIT |
+| `/auth/forgot-password` | POST | ❌ | Demander réinitialisation MDP | 🟢 Optionnel | ⏳ À FAIRE |
+| `/auth/reset-password` | POST | ❌ | Réinitialiser MDP | 🟢 Optionnel | ⏳ À FAIRE |
 
 ### 📝 Exemples d'utilisation
 
@@ -66,20 +66,20 @@ const token = data.token; // À stocker pour les requêtes suivantes
 
 ### ✅ Endpoints essentiels pour le frontend
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/events` | GET | ❌ | Lister événements (feed principal) | 🔴 Critique |
-| `/events/nearby` | GET | ❌ | Événements à proximité | 🔴 Critique |
-| `/events/search` | GET | ❌ | Rechercher événements | 🔴 Critique |
-| `/events/:id` | GET | ❌ | Détails d'un événement | 🔴 Critique |
-| `/events` | POST | ✅ | Créer un événement | 🔴 Critique |
-| `/events/:id/join` | POST | ✅ | Rejoindre un événement | 🔴 Critique |
-| `/events/:id/leave` | DELETE | ✅ | Quitter un événement | 🔴 Critique |
-| `/events/:id/participants` | GET | ✅ | Liste des participants | 🟡 Important |
-| `/events/:id` | PUT | ✅ | Modifier événement (organisateur) | 🟡 Important |
-| `/events/:id` | DELETE | ✅ | Supprimer événement (organisateur) | 🟡 Important |
-| `/events/:id/participants/:userId/approve` | POST | ✅ | Approuver participant | 🟢 Optionnel |
-| `/events/:id/participants/:userId/reject` | POST | ✅ | Rejeter participant | 🟢 Optionnel |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/events` | GET | ❌ | Lister événements (feed principal) | 🔴 Critique | ✅ FAIT |
+| `/events/nearby` | GET | ❌ | Événements à proximité | 🔴 Critique | ✅ FAIT |
+| `/events/search` | GET | ❌ | Rechercher événements | 🔴 Critique | ✅ FAIT |
+| `/events/:id` | GET | ❌ | Détails d'un événement | 🔴 Critique | ✅ FAIT |
+| `/events` | POST | ✅ | Créer un événement | 🔴 Critique | ✅ FAIT |
+| `/events/:id/join` | POST | ✅ | Rejoindre un événement | 🔴 Critique | ✅ FAIT |
+| `/events/:id/leave` | DELETE | ✅ | Quitter un événement | 🔴 Critique | ✅ FAIT |
+| `/events/:id/participants` | GET | ✅ | Liste des participants | 🟡 Important | ✅ FAIT |
+| `/events/:id` | PUT | ✅ | Modifier événement (organisateur) | 🟡 Important | ✅ FAIT |
+| `/events/:id` | DELETE | ✅ | Supprimer événement (organisateur) | 🟡 Important | ✅ FAIT |
+| `/events/:id/participants/:userId/approve` | POST | ✅ | Approuver participant | 🟢 Optionnel | ⏳ À FAIRE |
+| `/events/:id/participants/:userId/reject` | POST | ✅ | Rejeter participant | 🟢 Optionnel | ⏳ À FAIRE |
 
 ### 📝 Exemples d'utilisation
 
@@ -142,11 +142,11 @@ const newEvent = await fetch('/events', {
 
 ### ✅ Endpoints essentiels pour le frontend
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/events/:eventId/comments` | GET | ❌ | Lister commentaires d'un événement | 🔴 Critique |
-| `/events/:eventId/comments` | POST | ✅ | Ajouter un commentaire | 🔴 Critique |
-| `/comments/:id` | DELETE | ✅ | Supprimer commentaire (auteur/admin) | 🟡 Important |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/events/:eventId/comments` | GET | ❌ | Lister commentaires d'un événement | 🔴 Critique | ✅ FAIT |
+| `/events/:eventId/comments` | POST | ✅ | Ajouter un commentaire | 🔴 Critique | ✅ FAIT |
+| `/comments/:id` | DELETE | ✅ | Supprimer commentaire (auteur/admin) | 🟡 Important | ✅ FAIT |
 
 ### 📝 Exemples d'utilisation
 
@@ -175,11 +175,11 @@ const newComment = await fetch(`/events/${eventId}/comments`, {
 
 ### ✅ Endpoints essentiels pour le frontend
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/geolocation/detect` | GET | ❌ | Détecter ville via IP | 🔴 Critique |
-| `/geolocation/set-city` | POST | ❌ | Définir ville manuellement | 🔴 Critique |
-| `/geolocation/cities` | GET | ❌ | Lister villes supportées | 🟡 Important |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/geolocation/detect` | GET | ❌ | Détecter ville via IP | 🔴 Critique | ✅ FAIT |
+| `/geolocation/set-city` | POST | ❌ | Définir ville manuellement | 🔴 Critique | ✅ FAIT |
+| `/geolocation/cities` | GET | ❌ | Lister villes supportées | 🟡 Important | ✅ FAIT |
 
 ### 📝 Exemples d'utilisation
 
@@ -210,11 +210,11 @@ const setCity = await fetch('/geolocation/set-city', {
 
 ### ✅ Endpoints essentiels pour le frontend
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/events/:id/report` | POST | ✅ | Signaler un événement | 🟡 Important |
-| `/admin/reports` | GET | ✅ | Lister signalements (admin) | 🟢 Admin |
-| `/admin/reports/:id/resolve` | PUT | ✅ | Résoudre signalement (admin) | 🟢 Admin |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/events/:id/report` | POST | ✅ | Signaler un événement | 🟡 Important | ✅ FAIT |
+| `/admin/reports` | GET | ✅ | Lister signalements (admin) | 🟢 Admin | ⏳ À FAIRE |
+| `/admin/reports/:id/resolve` | PUT | ✅ | Résoudre signalement (admin) | 🟢 Admin | ⏳ À FAIRE |
 
 ### 📝 Exemples d'utilisation
 
@@ -239,9 +239,9 @@ const report = await fetch(`/events/${eventId}/report`, {
 
 ### ✅ Endpoints essentiels pour le frontend
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/users/:id` | GET | ❌ | Profil public d'un utilisateur | 🟡 Important |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/users/:id` | GET | ❌ | Profil public d'un utilisateur | 🟡 Important | ✅ FAIT |
 
 ---
 
@@ -249,36 +249,37 @@ const report = await fetch(`/events/${eventId}/report`, {
 
 ### ✅ Endpoints pour interface admin
 
-| Endpoint | Méthode | Auth | Description | Priorité |
-|----------|---------|------|-------------|----------|
-| `/admin/stats` | GET | ✅ | Statistiques générales | 🟢 Admin |
-| `/admin/events/:id/moderate` | PUT | ✅ | Modérer événement | 🟢 Admin |
-| `/admin/users/:id/ban` | PUT | ✅ | Bannir utilisateur | 🟢 Admin |
-| `/admin/users/:id/unban` | PUT | ✅ | Débannir utilisateur | 🟢 Admin |
-| `/admin/comments/:id` | DELETE | ✅ | Supprimer commentaire | 🟢 Admin |
+| Endpoint | Méthode | Auth | Description | Priorité | Statut |
+|----------|---------|------|-------------|----------|--------|
+| `/admin/stats` | GET | ✅ | Statistiques générales | 🟢 Admin | ⏳ À FAIRE |
+| `/admin/events/:id/moderate` | PUT | ✅ | Modérer événement | 🟢 Admin | ⏳ À FAIRE |
+| `/admin/users/:id/ban` | PUT | ✅ | Bannir utilisateur | 🟢 Admin | ⏳ À FAIRE |
+| `/admin/users/:id/unban` | PUT | ✅ | Débannir utilisateur | 🟢 Admin | ⏳ À FAIRE |
+| `/admin/comments/:id` | DELETE | ✅ | Supprimer commentaire | 🟢 Admin | ⏳ À FAIRE |
 
 ---
 
 ## 🎯 Priorités de développement frontend
 
-### Phase 1 - MVP Core (🔴 Critique)
-1. **Authentification** : inscription, connexion, profil
-2. **Géolocalisation** : détection ville, sélection manuelle
-3. **Feed événements** : liste, recherche, proximité
-4. **Détails événement** : affichage complet
-5. **Création événement** : formulaire 3 étapes
-6. **Participation** : rejoindre/quitter événements
-7. **Commentaires** : affichage et ajout
+### Phase 1 - MVP Core (🔴 Critique) - ✅ COMPLÈTE
+1. ✅ **Authentification** : inscription, connexion, profil (FAIT)
+2. ✅ **Géolocalisation** : détection ville, sélection manuelle (FAIT)
+3. ✅ **Feed événements** : liste, recherche, proximité (FAIT)
+4. ✅ **Détails événement** : affichage complet (FAIT)
+5. ✅ **Création événement** : formulaire 3 étapes (FAIT)
+6. ✅ **Participation** : rejoindre/quitter événements (FAIT)
+7. ✅ **Commentaires** : affichage et ajout (FAIT)
 
-### Phase 2 - Fonctionnalités avancées (🟡 Important)
-1. **Gestion événements** : modification, suppression
-2. **Gestion participants** : liste, approbation
-3. **Profil utilisateur** : modification
-4. **Signalements** : bouton signaler
+### Phase 2 - Fonctionnalités avancées (🟡 Important) - ✅ COMPLÈTE
+1. ✅ **Gestion événements** : modification, suppression (FAIT)
+2. ✅ **Gestion participants** : liste, approbation (FAIT - liste uniquement)
+3. ✅ **Profil utilisateur** : modification (FAIT)
+4. ✅ **Signalements** : bouton signaler (FAIT)
+5. ✅ **Profil public** : voir profil d'autres utilisateurs (FAIT)
 
 ### Phase 3 - Administration (🟢 Optionnel)
-1. **Interface admin** : statistiques, modération
-2. **Réinitialisation MDP** : forgot/reset password
+1. ⏳ **Interface admin** : statistiques, modération (À FAIRE)
+2. ⏳ **Réinitialisation MDP** : forgot/reset password (À FAIRE)
 
 ---
 
@@ -357,7 +358,7 @@ L'API envoie automatiquement des emails pour :
 - Les limites sont réinitialisées chaque minute
 
 ### CORS
-- Autorisé pour `http://localhost:3000` et `http://localhost:3001`
+- Autorisé pour `http://localhost:3001` (backend), `http://localhost:3000` et `http://localhost:5173` (frontend)
 - Credentials autorisés
 
 ---
@@ -386,4 +387,4 @@ npm run start:dev
 - Importer `TeamUp_API_Collection.postman_collection.json`
 - Importer `TeamUp_Environment.postman_environment.json`
 
-L'API sera disponible sur `http://localhost:3000` avec la documentation Swagger sur `http://localhost:3000/api/docs`.
+L'API sera disponible sur `http://localhost:3001` avec la documentation Swagger sur `http://localhost:3001/api/docs`.

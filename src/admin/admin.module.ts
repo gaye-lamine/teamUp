@@ -7,10 +7,12 @@ import { User } from '../auth/entities/user.entity';
 import { Comment } from '../comments/entities/comment.entity';
 import { Report } from '../reports/entities/report.entity';
 
+import { EventsModule } from '../events/events.module';
+
 @Module({
-  imports: [TypeOrmModule.forFeature([Event, User, Comment, Report])],
+  imports: [TypeOrmModule.forFeature([Event, User, Comment, Report]), EventsModule],
   controllers: [AdminController],
   providers: [AdminService],
   exports: [AdminService],
 })
-export class AdminModule {}
+export class AdminModule { }

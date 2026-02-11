@@ -57,6 +57,9 @@ export class Event {
   @Column({ default: false })
   requiresApproval: boolean;
 
+  @Column({ default: false })
+  isOfficial: boolean;
+
   // Métadonnées
   @Column({ default: 0 })
   participantCount: number;

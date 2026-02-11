@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: teamup-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME:-teamup_db}
+      POSTGRES_USER: ${DB_USERNAME:-teamup}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-teamup_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - teamup-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: teamup-redis
+    restart: always
+    volumes:
+      - redis_data:/data
+    networks:
+      - teamup-network
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: teamup-backend
+    restart: always
+    ports:
+      - "80:3000"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=${DB_USERNAME:-teamup}
+      - DB_PASSWORD=${DB_PASSWORD:-teamup_password}
+      - DB_NAME=${DB_NAME:-teamup_db}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-1d}
+      - EMAIL_SERVICE=${EMAIL_SERVICE}
+      - RESEND_API_KEY=${RESEND_API_KEY}
+      - FROM_EMAIL=${FROM_EMAIL}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - teamup-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  teamup-network:
+    driver: bridge

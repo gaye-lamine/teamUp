@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: teamup
       POSTGRES_PASSWORD: teamup_password
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
@@ -32,7 +32,7 @@ services:
       dockerfile: docker/Dockerfile.dev
     container_name: teamup-backend
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       - NODE_ENV=development
       - DB_HOST=postgres
@@ -42,9 +42,15 @@ services:
       - DB_NAME=teamup_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - EMAIL_SERVICE=resend
+      - RESEND_API_KEY=re_aVkwnNdE_DFyuTExxnCA561c18ed3vYqo
+      - FROM_EMAIL=onboarding@resend.dev
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - JWT_EXPIRES_IN=1d
     volumes:
       - .:/app
       - /app/node_modules
+      - /app/teamup_frontend
     depends_on:
       - postgres
       - redis
