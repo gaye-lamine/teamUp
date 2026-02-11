@@ -29,6 +29,7 @@ RUN npm ci --only=production
 
 # Copy built artifacts from builder stage
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/public ./public
 
 # Expose port
 EXPOSE 3000
