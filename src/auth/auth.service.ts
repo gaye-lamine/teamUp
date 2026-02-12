@@ -15,7 +15,7 @@ export class AuthService {
     private userRepository: Repository<User>,
     private jwtService: JwtService,
     private emailService: EmailService,
-  ) {}
+  ) { }
 
   async register(registerDto: RegisterDto) {
     // Vérifier si l'email existe déjà
@@ -46,9 +46,9 @@ export class AuthService {
     }
 
     // Générer le token JWT
-    const token = this.jwtService.sign({ 
-      sub: savedUser.id, 
-      email: savedUser.email 
+    const token = this.jwtService.sign({
+      sub: savedUser.id,
+      email: savedUser.email
     });
 
     return {
@@ -74,9 +74,9 @@ export class AuthService {
     }
 
     // Générer le token JWT
-    const token = this.jwtService.sign({ 
-      sub: user.id, 
-      email: user.email 
+    const token = this.jwtService.sign({
+      sub: user.id,
+      email: user.email
     });
 
     return {
@@ -124,15 +124,21 @@ export class AuthService {
     }
 
     // Générer un token de réinitialisation
-    const resetToken = Math.random().toString(36).substring(2, 15) + 
-                      Math.random().toString(36).substring(2, 15);
-    
+    const resetToken = Math.random().toString(36).substring(2, 15) +
+      Math.random().toString(36).substring(2, 15);
+
     user.resetPasswordToken = resetToken;
     user.resetPasswordExpires = new Date(Date.now() + 3600000); // 1 heure
-    
+
     await this.userRepository.save(user);
 
-    // TODO: Envoyer l'email avec le token
+    try {
+      await this.emailService.sendPasswordReset(user.email, user.firstName || 'Utilisateur', resetToken);
+    } catch (error) {
+      console.error('Erreur envoi email reset password:', error);
+      // On ne bloque pas le retour pour éviter de donner des infos
+    }
+
     console.log(`Reset token pour ${user.email}: ${resetToken}`);
 
     return { message: 'Si cet email existe, un lien de réinitialisation a été envoyé' };
@@ -140,7 +146,7 @@ export class AuthService {
 
   async resetPassword(resetPasswordDto: ResetPasswordDto) {
     const user = await this.userRepository.findOne({
-      where: { 
+      where: {
         resetPasswordToken: resetPasswordDto.token,
       },
     });
@@ -151,11 +157,11 @@ export class AuthService {
 
     // Hasher le nouveau mot de passe
     const hashedPassword = await bcrypt.hash(resetPasswordDto.newPassword, 10);
-    
+
     user.password = hashedPassword;
     user.resetPasswordToken = null;
     user.resetPasswordExpires = null;
-    
+
     await this.userRepository.save(user);
 
     return { message: 'Mot de passe réinitialisé avec succès' };

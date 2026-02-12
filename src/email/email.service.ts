@@ -21,11 +21,11 @@ export class EmailService {
   constructor(private configService: ConfigService) {
     const apiKey = this.configService.get<string>('RESEND_API_KEY');
     this.fromEmail = this.configService.get<string>('FROM_EMAIL') || 'noreply@teamup.com';
-    
+
     this.logger.log(`Email service initializing...`);
     this.logger.log(`API Key present: ${apiKey ? 'Yes' : 'No'}`);
     this.logger.log(`From email: ${this.fromEmail}`);
-    
+
     if (apiKey) {
       this.resend = new Resend(apiKey);
       this.logger.log('Resend client initialized successfully');
@@ -55,7 +55,7 @@ export class EmailService {
   async sendEventJoined(email: string, firstName: string, eventTitle: string, eventDate: Date, eventAddress: string): Promise<void> {
     const icsContent = this.generateICSFile(eventTitle, eventDate, eventAddress);
     const template = this.getEventJoinedTemplate(firstName, eventTitle, eventDate, eventAddress);
-    
+
     await this.sendEmail({
       to: email,
       subject: template.subject,
@@ -112,6 +112,15 @@ export class EmailService {
     });
   }
 
+  async sendPasswordReset(email: string, firstName: string, resetToken: string): Promise<void> {
+    const template = this.getPasswordResetTemplate(firstName, resetToken);
+    await this.sendEmail({
+      to: email,
+      subject: template.subject,
+      html: template.html,
+    });
+  }
+
   private async sendEmail(emailData: EmailTemplate): Promise<void> {
     try {
       if (!this.resend) {
@@ -121,7 +130,7 @@ export class EmailService {
 
       this.logger.log(`Attempting to send email via Resend to: ${emailData.to}`);
       this.logger.log(`From: ${this.fromEmail}`);
-      
+
       const result = await this.resend.emails.send({
         from: this.fromEmail,
         to: emailData.to,
@@ -305,10 +314,36 @@ export class EmailService {
     };
   }
 
+  private getPasswordResetTemplate(firstName: string, resetToken: string) {
+    const frontendUrl = this.configService.get<string>('FRONTEND_URL') || 'http://72.60.213.116/admin';
+    // Assuming the frontend route is /reset-password
+    const resetLink = `${frontendUrl}/reset-password?token=${resetToken}`;
+
+    return {
+      subject: '🔒 Réinitialisation de votre mot de passe',
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #4F46E5;">Réinitialisation de mot de passe</h1>
+          <p>Bonjour ${firstName},</p>
+          <p>Vous avez demandé la réinitialisation de votre mot de passe TeamUp.</p>
+          <p>Cliquez sur le bouton ci-dessous pour définir un nouveau mot de passe :</p>
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="${resetLink}" style="background-color: #4F46E5; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold;">Réinitialiser mon mot de passe</a>
+          </div>
+          <p>Ou copiez ce lien dans votre navigateur :</p>
+          <p><a href="${resetLink}">${resetLink}</a></p>
+          <p>Ce lien est valide pendant 1 heure.</p>
+          <p>Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email.</p>
+          <p style="color: #6B7280; font-size: 14px;">L'équipe TeamUp</p>
+        </div>
+      `,
+    };
+  }
+
   private generateICSFile(title: string, date: Date, location: string): string {
     const startDate = date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     const endDate = new Date(date.getTime() + 2 * 60 * 60 * 1000).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-    
+
     return `BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//TeamUp//TeamUp Event//FR
